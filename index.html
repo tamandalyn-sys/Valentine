@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Important Question 💌</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background: #adb5bd;
+    color: white;
+    position: relative;
+  }
+
+  /* Heart rain */
+  .heart {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+  <h2>Hey Charles 👀</h2>
+  <p>I have something VERY important to ask you…</p>
+  <button class="yes" onclick="ask()">Continue 💌</button>
+</div>
+
+<script>
+let noCount = 0;
+
+// Heart rain generator
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+function ask() {
+  document.getElementById("content").innerHTML = `
+    <h2>Will you be my Valentine? 💘</h2>
+    <button class="yes" onclick="yes()">Yes 😇</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()" onclick="no()">No 🙄</button>
+  `;
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.left = Math.random() * 200 - 100 + "px";
+  btn.style.top = Math.random() * 200 - 100 + "px";
+}
+
+function no() {
+  noCount++;
+
+  if (noCount < 4) {
+    document.getElementById("content").innerHTML = `
+      <h2>Are you REALLY sure? 😏</h2>
+      <p>Attempt ${noCount} of 3</p>
+      <button class="yes" onclick="ask()">Yes 😌</button>
+      <button class="no" id="noBtn" onmouseover="moveNo()" onclick="no()">Still No 😤</button>
+    `;
+  } else {
+    final();
+  }
+}
+
+function yes() {
+  document.getElementById("content").innerHTML = `
+    <h2>Good choice 😉💖</h2>
+    <p>You just made me smile a lot.</p>
+    <button class="yes" onclick="final()">Continue 💕</button>
+  `;
+}
+
+function final() {
+  document.getElementById("content").innerHTML = `
+    <h2>Decision Final 😌</h2>
+    <p>
+      You don’t have a choice.<br><br>
+      Congratulations Charles 💘<br>
+      You’re officially my Valentine 💌
+    </p>
+    <p>Happy Valentine’s 💖</p>
+  `;
+}
+</script>
+
+</body>
+</html>
